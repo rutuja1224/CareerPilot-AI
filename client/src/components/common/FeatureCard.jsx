@@ -15,3 +15,5 @@ function FeatureCard({title ,description, icon}){
     </div>
   );
 }
+
+export default FeatureCard;
