@@ -10,12 +10,12 @@ function Button ({
 
     const variants={
         primary:
-        "bg-blue-600 hover:bg-blue-700 text-white",
-
+            "bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)]",
         secondary:
-        "bg-slate-800 hover:bg-slate-700 text-white",
+            "bg-slate-800 text-white hover:bg-slate-700",
 
-        outline:"border border-slate-500 text-white hover:bg-slate-800",
+        outline:    "border border-slate-700 bg-transparent text-white hover:bg-slate-800",
+
     };
 
     const sizes={

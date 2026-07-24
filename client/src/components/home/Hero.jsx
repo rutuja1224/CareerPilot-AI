@@ -23,15 +23,16 @@ function Hero() {
           </div>
 
 
-          <h1 className="mt-8 text-6xl lg:text-7xl font-extrabold leading-tight">
+          <h1 className="text-7xl font-black leading-tight text-white">
 
             Crack Your
 
-            <span className="block text-transparent bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text">
+            <span className="block bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
               Dream Placement
             </span>
 
-            With AI
+          <span className="bolck">With AI</span>
+            
 
           </h1>
 
