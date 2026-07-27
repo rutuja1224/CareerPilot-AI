@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import AuthLayout from "../components/auth/AuthLayout";
 import AuthInput from "../components/auth/AuthInput";
 import AuthButton from "../components/auth/AuthButton";
+import { toast } from "react-toastify";
 
 function Register() {
 
@@ -15,22 +16,22 @@ function Register() {
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
 
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      function handleChange(e) {
-    const { name, value } = e.target;
+    function handleChange(e) {
+        const { name, value } = e.target;
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
 
-   
-    setErrors((prev) => ({
-      ...prev,
-      [name]: "",
-    }));
-  }
+
+        setErrors((prev) => ({
+            ...prev,
+            [name]: "",
+        }));
+    }
 
 
     function validateForm() {
@@ -68,6 +69,7 @@ function Register() {
         e.preventDefault();
 
         if (!validateForm()) {
+            toast.error("Please fix the highlighted errors.");
             return;
         }
 
@@ -75,84 +77,85 @@ function Register() {
 
         setTimeout(() => {
             console.log(formData);
-
+            toast.success("Account created successfully!");
             setLoading(false);
         }, 2000);
     }
 
-return (
-    <AuthLayout
-        title="Create Your Account"
-        subtitle="Start your AI-powered placement journey today"
-    >
+    return (
+        <AuthLayout
+            title="Create Your Account"
+            subtitle="Start your AI-powered placement journey today"
+        >
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-            <AuthInput
-                label="Full Name"
-                name="fullName"
-                type="text"
-                placeholder="Enter your Full Name"
-                value={formData.fullName}
-                onChange={handleChange}
-                error={errors.fullName}
+            <form onSubmit={handleSubmit} className="space-y-5">
+                <AuthInput
+                    label="Full Name"
+                    name="fullName"
+                    type="text"
+                    placeholder="Enter your Full Name"
+                    value={formData.fullName}
+                    onChange={handleChange}
+                    error={errors.fullName}
 
-            />
+                />
 
-            <AuthInput
-                label="Email Address"
-                name="email"
-                type="email"
-                placeholder="Enter our email"
-                value={formData.email}
-                onChange={handleChange}
-                error={errors.email}
+                <AuthInput
+                    label="Email Address"
+                    name="email"
+                    type="email"
+                    placeholder="Enter our email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    error={errors.email}
 
-            />
+                />
 
-            <AuthInput
-                label="Password"
-                name="password"
-                type="password"
-                placeholder="Create a password"
-                value={formData.password}
-                onChange={handleChange}
-                error={errors.password}
+                <AuthInput
+                    label="Password"
+                    name="password"
+                    type="password"
+                    placeholder="Create a password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    error={errors.password}
 
-            />
+                />
 
 
-            <AuthInput
-                label="Confirm Password"
-                name="confirmPassword"
-                type="password"
-                placeholder="Confirm your password"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                error={errors.confirmPassword}
+                <AuthInput
+                    label="Confirm Password"
+                    name="confirmPassword"
+                    type="password"
+                    placeholder="Confirm your password"
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    error={errors.confirmPassword}
 
-            />
+                />
 
-            <AuthButton
-                type="submit"
-                disabled={loading}
-            >
-                {loading ? "Creating Account....." : " Create Accout"}
-            </AuthButton>
-
-            <p className="text-center text-sm text-slate-400">
-                Already have an account?{" "}
-                <Link
-                    to="/login"
-                    className="font-medium text-cyan-400 transition hover:text-cyan-300"
+                <AuthButton
+                    type="submit"
+                    disabled={loading}
+                    loading={loading}
                 >
-                    Login
-                </Link>
-            </p>
+                    {loading ? "Creating Account....." : " Create Accout"}
+                </AuthButton>
 
-        </form>
+                <p className="text-center text-sm text-slate-400">
+                    Already have an account?{" "}
+                    <Link
+                        to="/login"
+                        className="font-medium text-cyan-400 transition hover:text-cyan-300"
+                    >
+                        Login
+                    </Link>
+                </p>
 
-    </AuthLayout>
-);
+            </form>
+
+        </AuthLayout>
+    );
 
 }
 export default Register;
