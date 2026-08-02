@@ -75,19 +75,11 @@ const login = async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
-         res.status(401).json({
+         return res.status(401).json({
             success: false,
             message: "Invalid Password",
         })
-        res.status(200).json({
-            success: true,
-            message: "Login Successful",
-            data: {
-                id: user._id,
-                fullName: user.fullName,
-                email: user.email,
-            },
-        });
+    
     }
 
     const token = jwt.sign(
@@ -124,8 +116,26 @@ const login = async (req, res) => {
     
     }
 
+    const getMe=async (req,res)=>{
+        try{
+            const user=await User.findById(req.user.id).select("-password");
+
+            res.status(200).json({
+                success:true,
+                data:user,
+            });
+        }
+        catch(error){
+            console.error(error);
+            res.status(500).json({
+                success:false,
+                message:"Server Error",
+            });
+        }
+    }
 
 module.exports = {
     register,
     login,
+    getMe,
 };
