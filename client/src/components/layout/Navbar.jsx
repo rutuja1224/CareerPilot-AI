@@ -1,7 +1,19 @@
 import { Link } from "react-router-dom";
 import Button from "../common/Button";
+import {useNavigate} from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 function Navbar() {
+
+  const navigate=useNavigate();
+  const { user, logout } = useAuth();
+
+const isLoggedIn = !!user;
+
+function handleLogout() {
+    logout();
+    navigate("/login");
+}
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-[#020617]/80 backdrop-blur-xl border-b border-slate-800">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-8 py-5">
@@ -42,6 +54,21 @@ function Navbar() {
         </nav>
       <div className="flex items-center gap-4">
 
+    {isLoggedIn ?(
+      <>
+      <span className="text-sm text-slate-300">
+        Welcome, {user?.fullName} 👋
+        </span>
+
+        <Button
+        variant="outline"
+        onClick={handleLogout}
+        >
+          Logout
+        </Button>
+        </>
+    ):(
+      <>
           <Link to="/login">
             <Button variant="outline">
               Login
@@ -53,7 +80,8 @@ function Navbar() {
               Get Started
             </Button>
           </Link>
-
+</>
+    )}
         </div>
 
       </div>

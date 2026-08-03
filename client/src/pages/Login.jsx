@@ -5,27 +5,50 @@ import AuthLayout from "../components/auth/AuthLayout";
 import AuthCard from "../components/auth/AuthCard";
 import Input from "../components/auth/AuthInput";
 import AuthButton from "../components/auth/AuthButton";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
+import api from "../services/api";
 
 function Login() {
 
+    const { login } = useAuth();
+    const [loading, setLoading] = useState(false);
     const [formData, setFormData] = useState({
         email: "",
         password: "",
     });
+    const navigate = useNavigate();
+
 
     function handleChange(e) {
         const { name, value } = e.target;
-
         setFormData((prev) => ({
             ...prev,
             [name]: value,
         }));
     }
-    function handleSubmit(e) {
-        e.preventDefault();
 
-        console.log(formData);
+    async function handleSubmit(e) {
+        e.preventDefault();
+        setLoading(true);
+
+        try {
+            const response = await api.post("/auth/login", formData);
+            toast.success(response.data.message);
+          login(response.data.data, response.data.token);
+            setTimeout(()=>{
+                navigate("/");
+            },1000);
+        } catch (error) {
+            toast.error(
+                error.response?.data?.message || "Something went wrong"
+            );
+        }
+        finally {
+            setLoading(false);
+        }
     }
 
     return (
@@ -34,7 +57,7 @@ function Login() {
             subtitle="Login to continue your placement Journey."
         >
             <AuthCard>
-                <form className="space-y-9">
+                <form onSubmit={handleSubmit} className="space-y-9">
                     <Input
                         label="Email Address"
                         name="email"
@@ -70,7 +93,11 @@ function Login() {
                         </Link>
                     </div>
 
-                    <AuthButton type="submit">
+                    <AuthButton
+                        type="submit"
+                        loading={loading}
+                        disabled={loading}
+                    >
                         Login
                     </AuthButton>
 

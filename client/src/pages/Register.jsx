@@ -4,6 +4,7 @@ import AuthLayout from "../components/auth/AuthLayout";
 import AuthInput from "../components/auth/AuthInput";
 import AuthButton from "../components/auth/AuthButton";
 import { toast } from "react-toastify";
+import api from "../services/api";
 
 function Register() {
 
@@ -65,22 +66,39 @@ function Register() {
         return Object.keys(newErrors).length == 0;
 
     }
-    function handleSubmit(e) {
-        e.preventDefault();
+ async function handleSubmit(e) {
+    e.preventDefault();
 
-        if (!validateForm()) {
-            toast.error("Please fix the highlighted errors.");
-            return;
-        }
+    if (!validateForm()) {
+        return;
+    }
 
+    try {
         setLoading(true);
 
-        setTimeout(() => {
-            console.log(formData);
-            toast.success("Account created successfully!");
-            setLoading(false);
-        }, 2000);
+        const response = await api.post("/auth/register", {
+            fullName: formData.fullName,
+            email: formData.email,
+            password: formData.password,
+        });
+
+        toast.success(response.data.message);
+
+        setFormData({
+            fullName: "",
+            email: "",
+            password: "",
+            confirmPassword: "",
+        });
+
+    } catch (error) {
+        toast.error(
+            error.response?.data?.message || "Registration Failed"
+        );
+    } finally {
+        setLoading(false);
     }
+}
 
     return (
         <AuthLayout
@@ -136,10 +154,10 @@ function Register() {
 
                 <AuthButton
                     type="submit"
-                    disabled={loading}
                     loading={loading}
+                    loadingText="Creating Account..."
                 >
-                    {loading ? "Creating Account....." : " Create Accout"}
+                    Create Account
                 </AuthButton>
 
                 <p className="text-center text-sm text-slate-400">

@@ -19,5 +19,8 @@
   "bugs": {
     "url": "https://github.com/rutuja1224/CareerPilot-AI/issues"
   },
-  "homepage": "https://github.com/rutuja1224/CareerPilot-AI#readme"
+  "homepage": "https://github.com/rutuja1224/CareerPilot-AI#readme",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.3"
+  }
 }
