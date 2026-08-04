@@ -1,21 +1,28 @@
+console.log("NEW DASHBOARD LOADED");
 import Navbar from "../components/layout/Navbar";
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+
+import WelcomeCard from "../components/dashboard/WelcomeCard";
+import StatsCards from "../components/dashboard/StatsCards";
+import QuickActions from "../components/dashboard/QuickActions";
+import RecentActivity from "../components/dashboard/RecentActivity";
 
 function Dashboard() {
+    
     return (
         <>
             <Navbar />
 
-            <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center">
-                <div className="text-center">
-                    <h1 className="text-4xl font-bold">
-                        Welcome to CareerPilot AI 🚀
-                    </h1>
+            <div className="min-h-screen bg-slate-950 pt-28 pb-10">
+                <div className="max-w-7xl mx-auto px-6 space-y-8">
 
-                    <p className="mt-4 text-slate-400">
-                        Login Successful
-                    </p>
+                    <WelcomeCard />
+
+                    <StatsCards />
+
+                    <QuickActions />
+
+                    <RecentActivity />
+
                 </div>
             </div>
         </>

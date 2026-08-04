@@ -39,7 +39,7 @@ function Login() {
             toast.success(response.data.message);
           login(response.data.data, response.data.token);
             setTimeout(()=>{
-                navigate("/");
+                navigate("/dashboard");
             },1000);
         } catch (error) {
             toast.error(
