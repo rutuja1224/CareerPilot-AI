@@ -22,7 +22,7 @@ function RecentActivity(){
         Recent Activity
       </h2>
             <div className="space-y-4">
-                {activities/Map((activity,index)=>(
+                {activities.map((activity,index)=>(
                      <div
             key={index}
             className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-5 py-4"
