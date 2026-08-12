@@ -6,6 +6,8 @@ import Register from "../pages/Register";
 import NotFound from "../pages/NotFound";
 import Dashboard from "../pages/Dashboard";
 import ProtectedRoute from "../components/auth/ProtectedRoute";
+import Resume from "../pages/Resume";
+
 function AppRoutes(){
     return(
      
@@ -21,8 +23,19 @@ function AppRoutes(){
                 <Dashboard />
                 </ProtectedRoute>
             } 
+            
+        />
+          <Route
+                path="/resume"
+                element={
+                    <ProtectedRoute>
+                        <Resume />
+                    </ProtectedRoute>
+                }
             />
-        </Routes>
+
+            <Route path="*" element={<NotFound />} />
+            </Routes>
         
     );
 }

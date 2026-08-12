@@ -7,14 +7,14 @@ const storage = new CloudinaryStorage({
     params:{
         folder: "careerpilot-resumes",
         resource_type:"raw",
-        allowed_formats:["pdf ,doc,docx"],
+        allowed_formats:["pdf"],
     },
 });
 
 const upload = multer({
     storage,
     limits:{
-        fileSize:5*1024*1024,
+        fileSize:50*1024*1024,
     },
 });
 

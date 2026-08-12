@@ -5,6 +5,7 @@ import WelcomeCard from "../components/dashboard/WelcomeCard";
 import StatsCards from "../components/dashboard/StatsCards";
 import QuickActions from "../components/dashboard/QuickActions";
 import RecentActivity from "../components/dashboard/RecentActivity";
+import ResumeUpload from "../components/dashboard/ResumeUpload";
 
 function Dashboard() {
     
@@ -17,6 +18,7 @@ function Dashboard() {
 
                     <WelcomeCard />
 
+        <ResumeUpload />
                     <StatsCards />
 
                     <QuickActions />

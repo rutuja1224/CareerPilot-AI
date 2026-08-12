@@ -1,9 +1,9 @@
-const mongoose = requiree("mongoose");
+const mongoose = require("mongoose");
 
 const resumeSchema = new mongoose.Schema(
     {
         user: {
-            type: mongoose.Schema.Types.ObjectedId,
+            type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             required: true,
         },
@@ -13,7 +13,7 @@ const resumeSchema = new mongoose.Schema(
             required: true,
         },
 
-        orginalName: {
+        originalName: {
             type: String,
             required: true,
         },
@@ -23,14 +23,19 @@ const resumeSchema = new mongoose.Schema(
             required: true,
         },
 
+        extractedText: {
+            type: String,
+            default: "",
+        },
+
         uploadedAt: {
             type: Date,
             default: Date.now,
         },
-     
-},
-  {
-    timestamps: true,
-  }
-    
-)
+    },
+    {
+        timestamps: true,
+    }
+);
+
+module.exports = mongoose.model("Resume", resumeSchema);

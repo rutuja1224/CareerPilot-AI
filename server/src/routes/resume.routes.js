@@ -5,7 +5,7 @@ const upload =require("../middleware/upload");
 const authMiddleware =require("../middleware/auth.middleware");
 const{ uploadResume } = require("../controllers/resume.controller");
 
-ReadableStreamDefaultReader.post(
+router.post(
     "/upload",
     authMiddleware,
     upload.single("resume"),
